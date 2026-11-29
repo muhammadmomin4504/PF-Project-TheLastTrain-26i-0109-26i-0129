@@ -82,6 +82,7 @@ bool handleInspectCommand(int currentFloor,int currentRoom,int& energy,int& time
             cout<<"Clue 7 discovered!"<<endl;
         }
     }
+    recordSessionAudit("Room inspected",currentFloor,currentRoom,energy,time,score);
     return true;
 }
 
@@ -165,6 +166,7 @@ bool handleCollectCommand(char itemSymbol,int currentFloor,int currentRoom,int& 
     entityCount--;
     roomEntities[f][r][entityCount]=ENT_NONE;
     cout<<getEntityName(itemSymbol)<<" collected."<<endl;
+    recordSessionAudit(getEntityName(itemSymbol),currentFloor,currentRoom,energy,time,score);
     return true;
 }
 
@@ -248,6 +250,7 @@ bool handleUseCommand(char itemSymbol,int currentFloor,int currentRoom,int& ener
     }
     // Using an item costs energy and time (only charged when the use worked)
     applyResourceDelta(energy,time,COST_ITEM_USE_ENERGY,COST_ITEM_USE_TIME);
+    recordSessionAudit(getEntityName(itemSymbol),currentFloor,currentRoom,energy,time,score);
     return true;
 }
 
@@ -379,6 +382,7 @@ static bool runMainMenu(bool& loaded,int& playerFloor,int& playerRoom,int& energ
         }
         if(choice==1){
             // New game: leave the menu and start from the initial state
+            resetSessionAudit();
             return true;
         }
         else if(choice==2){
@@ -435,7 +439,7 @@ static bool chooseStartingRoom(int& playerFloor,int& playerRoom,const char horiz
 
 // Move action: asks for the target floor and room, then tries to move there.
 // Returns false only if the input has ended.
-static bool promptMove(int& playerFloor,int& playerRoom,int& energy,int& time,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],
+static bool promptMove(int& playerFloor,int& playerRoom,int& energy,int& time,int score,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],
                        const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount,int& emergencyTripsLeft,const bool objectives[NUM_OBJECTIVES]){
     int targetFloor;
     int targetRoom;
@@ -451,13 +455,16 @@ static bool promptMove(int& playerFloor,int& playerRoom,int& energy,int& time,co
         return false;
     if(status==0)
         return true;
-    handleMoveCommand(
+    bool moved=handleMoveCommand(
         targetFloor,targetRoom,
         playerFloor,playerRoom,
         energy,time,horizontalConn,
         inventory,inventoryCount,
         emergencyTripsLeft,
         objectives[OBJ_LIFT2_ACTIVE]);
+        if(moved==true){
+            recordSessionAudit("Player moved",playerFloor,playerRoom,energy,time,score);
+        }
     return true;
 }
 
@@ -531,6 +538,7 @@ static bool promptUnlockCabinet(int playerFloor,int playerRoom,int& energy,int& 
             energy,time,
             COST_ITEM_USE_ENERGY,
             COST_ITEM_USE_TIME);
+        recordSessionAudit("Cabinet unlocked",playerFloor,playerRoom,energy,time,score);
     }
     return true;
 }
@@ -547,6 +555,7 @@ static bool saveGame(int playerFloor,int playerRoom,int energy,int time,int scor
         roomEntities,entityCounts);
     if(saved==true){
         cout<<"Game saved successfully."<<endl;
+        recordSessionAudit("Game saved",playerFloor,playerRoom,energy,time,score);
         return true;
     }
     // If saving failed, the caller keeps the game running so progress is not lost
@@ -575,12 +584,14 @@ static void showFinalResult(int playerFloor,int playerRoom,int energy,int time,i
         }
         printHeader("MISSION SUCCESSFUL");
         cout<<"You caught the last train!"<<endl;
+        recordSessionAudit("Mission successful",playerFloor,playerRoom,energy,time,score);
     }
     else{
         // Anything else is a defeat
         objectives[OBJ_MISSION_FAILED]=true;
         printHeader("MISSION FAILED");
         cout<<"You missed the last train."<<endl;
+        recordSessionAudit("Mission failed",playerFloor,playerRoom,energy,time,score);
     }
     // Show the final status and write the game summary file
     renderDashboard(playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,emergencyTripsLeft);
@@ -607,7 +618,12 @@ void runSimulation(int& playerFloor,int& playerRoom,int& energy,int& time,int& s
         if(chooseStartingRoom(playerFloor,playerRoom,horizontalConn)==false)
             return;
     }
-
+    if(loaded==false){
+        recordSessionAudit("Game started",playerFloor,playerRoom,energy,time,score);
+    }
+    else{
+        recordSessionAudit("Game resumed",playerFloor,playerRoom,energy,time,score);
+    }
     // Main gameplay loop: runs until the game ends or the player quits
     while(running==true &&
           checkEndConditions(energy,time,objectives)==false){
@@ -623,7 +639,7 @@ void runSimulation(int& playerFloor,int& playerRoom,int& energy,int& time,int& s
         }
         if(choice==1){
             // Move to another room
-            if(promptMove(playerFloor,playerRoom,energy,time,horizontalConn,inventory,inventoryCount,emergencyTripsLeft,objectives)==false)
+            if(promptMove(playerFloor,playerRoom,energy,time,score,horizontalConn,inventory,inventoryCount,emergencyTripsLeft,objectives)==false)
                 return;
         }
         else if(choice==2){

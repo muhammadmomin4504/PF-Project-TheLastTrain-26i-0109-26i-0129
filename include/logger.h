@@ -24,4 +24,11 @@ void writeGameSummaryReport(const char* filename,
                             int score, int remainingEnergy, int remainingTime,
                             const bool objectives[NUM_OBJECTIVES], bool victory);
 
+void resetSessionAudit();
+
+void recordSessionAudit(const char* action,int floor,int room,
+                        int energy,int time,int score);
+
+void appendSessionAudit(const char* filename);
+
 #endif // LOGGER_H

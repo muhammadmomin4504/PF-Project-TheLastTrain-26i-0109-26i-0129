@@ -1,0 +1,77 @@
+========================================
+THE LAST TRAIN - GAME SUMMARY
+========================================
+Result: VICTORY
+Final Score: 520
+Remaining Energy: 22
+Remaining Time: 2
+
+OBJECTIVES
+[X] Master Key collected
+[X] Clue 4 discovered
+[X] Clue 2 discovered
+[X] Clue 7 discovered
+[X] Cabinet unlocked
+[X] Train Key collected
+[X] Fuse collected
+[X] Fuse installed
+[X] Lift Pass collected
+[X] Lift 2 active
+[X] Passenger rescued
+[X] Cat Carrier collected
+[X] Cat secured
+[X] Train prepared
+[X] Mission won
+[ ] Mission failed
+========================================
+
+SESSION AUDIT
+Game started | Location: F4-R2 | Energy: 100 | Time: 50 | Score: 0
+Medical Kit | Location: F4-R2 | Energy: 99 | Time: 49 | Score: 0
+Emergency Access Card | Location: F4-R2 | Energy: 98 | Time: 48 | Score: 0
+Player moved | Location: F4-R1 | Energy: 95 | Time: 46 | Score: 0
+Medical Kit | Location: F4-R1 | Energy: 94 | Time: 45 | Score: 100
+Player moved | Location: F5-R1 | Energy: 92 | Time: 44 | Score: 100
+Room inspected | Location: F5-R1 | Energy: 91 | Time: 43 | Score: 110
+Player moved | Location: F5-R2 | Energy: 89 | Time: 42 | Score: 110
+Player moved | Location: F5-R3 | Energy: 87 | Time: 41 | Score: 110
+Cat Carrier | Location: F5-R3 | Energy: 86 | Time: 40 | Score: 110
+Player moved | Location: F5-R4 | Energy: 83 | Time: 38 | Score: 110
+Observation Token | Location: F5-R4 | Energy: 83 | Time: 53 | Score: 110
+Player moved | Location: F4-R4 | Energy: 79 | Time: 50 | Score: 110
+Player moved | Location: F4-R3 | Energy: 77 | Time: 49 | Score: 110
+Room inspected | Location: F4-R3 | Energy: 76 | Time: 48 | Score: 120
+Player moved | Location: F4-R4 | Energy: 74 | Time: 47 | Score: 120
+Player moved | Location: F2-R4 | Energy: 70 | Time: 44 | Score: 120
+Player moved | Location: F2-R3 | Energy: 68 | Time: 43 | Score: 120
+Emergency Toolkit | Location: F2-R3 | Energy: 83 | Time: 43 | Score: 120
+Player moved | Location: F2-R2 | Energy: 79 | Time: 40 | Score: 120
+Player moved | Location: F1-R2 | Energy: 75 | Time: 37 | Score: 120
+Master Key | Location: F1-R2 | Energy: 74 | Time: 36 | Score: 130
+Player moved | Location: F1-R1 | Energy: 71 | Time: 34 | Score: 130
+Player moved | Location: F2-R1 | Energy: 69 | Time: 33 | Score: 130
+Player moved | Location: F3-R1 | Energy: 67 | Time: 32 | Score: 130
+Player moved | Location: F3-R2 | Energy: 65 | Time: 31 | Score: 130
+Room inspected | Location: F3-R2 | Energy: 64 | Time: 30 | Score: 140
+Fuse | Location: F3-R2 | Energy: 63 | Time: 29 | Score: 140
+Player moved | Location: F3-R3 | Energy: 60 | Time: 27 | Score: 140
+Cat Carrier | Location: F3-R3 | Energy: 59 | Time: 26 | Score: 240
+Player moved | Location: F3-R4 | Energy: 57 | Time: 25 | Score: 240
+Fuse | Location: F3-R4 | Energy: 56 | Time: 24 | Score: 260
+Lift Pass | Location: F3-R4 | Energy: 55 | Time: 23 | Score: 280
+Player moved | Location: F3-R3 | Energy: 53 | Time: 22 | Score: 280
+Player moved | Location: F3-R2 | Energy: 50 | Time: 20 | Score: 280
+Player moved | Location: F3-R1 | Energy: 48 | Time: 19 | Score: 280
+Player moved | Location: F2-R1 | Energy: 46 | Time: 18 | Score: 280
+Player moved | Location: F2-R2 | Energy: 44 | Time: 17 | Score: 280
+Player moved | Location: F2-R3 | Energy: 40 | Time: 14 | Score: 280
+Player moved | Location: F2-R4 | Energy: 38 | Time: 13 | Score: 280
+Player moved | Location: F5-R4 | Energy: 34 | Time: 10 | Score: 280
+Player moved | Location: F5-R3 | Energy: 31 | Time: 8 | Score: 280
+Player moved | Location: F5-R2 | Energy: 29 | Time: 7 | Score: 280
+Player moved | Location: F5-R1 | Energy: 27 | Time: 6 | Score: 280
+Cabinet unlocked | Location: F5-R1 | Energy: 26 | Time: 5 | Score: 310
+Cabinet / Train Key | Location: F5-R1 | Energy: 25 | Time: 4 | Score: 320
+Player moved | Location: F5-R2 | Energy: 23 | Time: 3 | Score: 320
+Cabinet / Train Key | Location: F5-R2 | Energy: 22 | Time: 2 | Score: 420
+Mission successful | Location: F5-R2 | Energy: 22 | Time: 2 | Score: 520

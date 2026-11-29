@@ -6,6 +6,51 @@ using namespace std;
 // Limits used while checking a loaded save file
 const int MAX_SCORE=520;
 const int MAX_EMERGENCY_TRIPS=3;
+void resetSessionAudit(){
+    ofstream file("out/session_audit.txt");
+    if(!file){
+        cout<<"Unable to reset session audit."<<endl;
+        return;
+    }
+    file.close();
+}
+void recordSessionAudit(const char* action,int floor,int room,int energy,int time,int score) {
+    ofstream file("out/session_audit.txt",ios::app);
+    if(!file){
+        cout<<"Unable to record session audit."<<endl;
+        return;
+    }
+
+    file<<action<<" | Location: F"<<floor<<"-R"<<room
+        <<" | Energy: "<<energy
+        <<" | Time: "<<time
+        <<" | Score: "<<score<<endl;
+
+    file.close();
+}
+
+void appendSessionAudit(const char* filename){
+    if(filename==nullptr)
+        return;
+
+    ifstream audit("out/session_audit.txt");
+    if(!audit)
+        return;
+
+    ofstream file(filename,ios::app);
+    if(!file)
+        return;
+
+    file<<"\nSESSION AUDIT\n";
+
+    char line[MAX_LINE_LEN];
+    while(audit.getline(line,MAX_LINE_LEN)){
+        file<<line<<'\n';
+    }
+
+    audit.close();
+    file.close();
+}
 // Saves the whole game state into a text file
 bool saveGameStateToFile(const char* filename,
  int playerFloor,int playerRoom,
@@ -257,4 +302,5 @@ void writeGameSummaryReport(const char* filename,
     }
     file<<"========================================"<<'\n';
     file.close();
+    appendSessionAudit(filename);
 }
