@@ -1,0 +1,7 @@
+*.exe
+*.o
+out/run*.txt
+out/summary*.txt
+out/victory_run*.txt
+out/victory_summary*.txt
+out/session_audit.txt
